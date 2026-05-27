@@ -1,0 +1,94 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-body p-4">
+        <div class="text-center mb-4">
+          <h2 class="page-title">
+            <i class="bi bi-plus-circle-fill"></i>
+            Registrar Tarea
+          </h2>
+        </div>
+
+        <form method="POST">
+          <!-- DESCRIPCION -->
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold"> Descripción </label>
+
+            <textarea
+              name="descripcion"
+              class="form-control"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+
+          <!-- ESTADO -->
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold"> Estado </label>
+
+            <select name="estado" class="form-select">
+              <option>Pendiente</option>
+              <option>En Proceso</option>
+              <option>Finalizado</option>
+            </select>
+          </div>
+
+          <!-- PRIORIDAD -->
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold"> Prioridad </label>
+
+            <select name="prioridad" class="form-select">
+              <option>Alta</option>
+              <option selected>Media</option>
+              <option>Baja</option>
+            </select>
+          </div>
+          <!-- EQUIPO -->
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold"> Equipo </label>
+
+            <select name="equipo_id" class="form-select" required>
+              <option value="">Seleccione un equipo</option>
+
+              {% for equipo in equipos %}
+
+              <option value="{{ equipo.id }}">{{ equipo.nombre }}</option>
+
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- COMPLETADO -->
+
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" name="completado" />
+
+            <label class="form-check-label"> Marcar como completado </label>
+          </div>
+
+          <!-- BOTONES -->
+
+          <div class="d-flex justify-content-between">
+            <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-secondary">
+              <i class="bi bi-arrow-left"></i>
+              Volver
+            </a>
+
+            <button class="btn btn-success">
+              <i class="bi bi-check-circle-fill"></i>
+              Guardar Tarea
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

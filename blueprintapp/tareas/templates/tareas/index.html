@@ -1,0 +1,177 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="page-title">
+      <i class="bi bi-list-check"></i>
+      Gestión de Tareas
+    </h1>
+
+    <p class="text-muted">Administración y seguimiento de tareas</p>
+  </div>
+
+  <a href="{{ url_for('bp_tarea.create') }}" class="btn btn-primary">
+    <i class="bi bi-plus-circle-fill"></i>
+    Nueva Tarea
+  </a>
+</div>
+
+<!-- BUSCADOR -->
+
+<div class="card mb-4">
+  <div class="card-body">
+    <form method="GET">
+      <div class="row">
+        <div class="col-md-10">
+          <input
+            type="text"
+            name="buscar"
+            class="form-control"
+            placeholder="Buscar tarea..."
+            value="{{ buscar }}"
+          />
+        </div>
+
+        <div class="col-md-2 d-grid">
+          <button class="btn btn-dark">
+            <i class="bi bi-search"></i>
+            Buscar
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TABLA -->
+
+<div class="card">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Prioridad</th>
+            <th>Completado</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for item in tareas %}
+
+          <tr>
+            <td>{{ item.id }}</td>
+
+            <td class="fw-semibold">{{ item.descripcion }}</td>
+
+            <!-- ESTADO -->
+
+            <td>
+              {% if item.estado == 'Pendiente' %}
+
+              <span class="badge bg-warning text-dark">
+                {{ item.estado }}
+              </span>
+
+              {% elif item.estado == 'En Proceso' %}
+
+              <span class="badge bg-primary"> {{ item.estado }} </span>
+
+              {% else %}
+
+              <span class="badge bg-success"> {{ item.estado }} </span>
+
+              {% endif %}
+            </td>
+
+            <!-- PRIORIDAD -->
+
+            <td>
+              {% if item.prioridad == 'Alta' %}
+
+              <span class="badge bg-danger"> {{ item.prioridad }} </span>
+
+              {% elif item.prioridad == 'Media' %}
+
+              <span class="badge bg-warning text-dark">
+                {{ item.prioridad }}
+              </span>
+
+              {% else %}
+
+              <span class="badge bg-secondary"> {{ item.prioridad }} </span>
+
+              {% endif %}
+            </td>
+
+            <!-- COMPLETADO -->
+
+            <td>
+              {% if item.completado %}
+
+              <span class="badge bg-success">
+                <i class="bi bi-check-circle-fill"></i>
+                Sí
+              </span>
+
+              {% else %}
+
+              <span class="badge bg-danger">
+                <i class="bi bi-x-circle-fill"></i>
+                No
+              </span>
+
+              {% endif %}
+            </td>
+
+            <!-- ACCIONES -->
+
+            <td class="text-center">
+              <!---editar-->
+              <a
+                href="{{ url_for('bp_tarea.edit', id=item.id) }}"
+                class="btn btn-warning btn-sm"
+              >
+                <i class="bi bi-pencil-square"></i>
+              </a>
+              <!--ver detalle-->
+              <a
+                href="{{ url_for('bp_tarea.detail', id=item.id) }}"
+                class="btn btn-info btn-sm"
+              >
+                <i class="bi bi-eye-fill"></i>
+              </a>
+              <!--eliminar-->
+
+              <a
+                href="{{ url_for('bp_tarea.delete', id=item.id) }}"
+                class="btn btn-danger btn-sm"
+                onclick="return confirm('¿Desea eliminar esta tarea?');"
+              >
+                <i class="bi bi-trash-fill"></i>
+              </a>
+            </td>
+          </tr>
+
+          {% else %}
+
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">
+              <i class="bi bi-exclamation-circle"></i>
+
+              No existen tareas registradas
+            </td>
+          </tr>
+
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

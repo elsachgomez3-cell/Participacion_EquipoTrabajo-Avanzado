@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row">
+
+    <!-- DETALLE -->
+
+    <div class="col-lg-5">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h2 class="page-title mb-4">
+
+                    <i class="bi bi-list-check"></i>
+                    Detalle de Tarea
+
+                </h2>
+
+                <h4 class="fw-bold">
+
+                    {{ tarea.descripcion }}
+
+                </h4>
+
+                <hr>
+
+                <p>
+
+                    <strong>Estado:</strong>
+
+                    {{ tarea.estado }}
+
+                </p>
+
+                <p>
+
+                    <strong>Prioridad:</strong>
+
+                    {{ tarea.prioridad }}
+
+                </p>
+
+                <p>
+
+                    <strong>Equipo:</strong>
+
+                    {% if tarea.equipo %}
+
+                        {{ tarea.equipo.nombre }}
+
+                    {% else %}
+
+                        Sin equipo
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMENTARIOS -->
+
+    <div class="col-lg-7">
+
+        <!-- FORM -->
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-body">
+
+                <h4 class="mb-4">
+
+                    <i class="bi bi-chat-dots-fill"></i>
+                    Comentarios
+
+                </h4>
+
+                <form method="POST"
+                      action="{{ url_for('bp_comentario.create') }}">
+
+                    <input type="hidden"
+                           name="tarea_id"
+                           value="{{ tarea.id }}">
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Miembro
+
+                        </label>
+
+                        <select name="miembro_id"
+                                class="form-select"
+                                required>
+
+                            {% for miembro in miembros %}
+
+                            <option value="{{ miembro.id }}">
+
+                                {{ miembro.nombre }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Comentario
+
+                        </label>
+
+                        <textarea name="contenido"
+                                  class="form-control"
+                                  rows="4"
+                                  required></textarea>
+
+                    </div>
+
+                    <button class="btn btn-primary">
+
+                        <i class="bi bi-send-fill"></i>
+                        Agregar Comentario
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- LISTADO -->
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="mb-4">
+
+                    Historial de Comentarios
+
+                </h4>
+
+                {% for comentario in tarea.comentarios %}
+
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="d-flex justify-content-between">
+
+                        <strong>
+
+                            <i class="bi bi-person-circle"></i>
+
+                            {{ comentario.miembro.nombre }}
+
+                        </strong>
+
+                    </div>
+
+                    <hr>
+
+                    <p class="mb-0">
+
+                        {{ comentario.contenido }}
+
+                    </p>
+
+                </div>
+
+                {% else %}
+
+                <div class="text-center text-muted py-4">
+
+                    No existen comentarios
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

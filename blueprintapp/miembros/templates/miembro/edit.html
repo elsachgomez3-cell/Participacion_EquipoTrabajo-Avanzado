@@ -1,0 +1,90 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body p-4">
+        <div class="text-center mb-4">
+          <h2 class="page-title">
+            <i class="bi bi-pencil-square"></i>
+            Editar Miembro
+          </h2>
+
+          <p class="text-muted">Actualice la información del integrante</p>
+        </div>
+
+        <form method="POST">
+          <!-- NOMBRE -->
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold"> Nombre </label>
+
+            <input
+              type="text"
+              name="nombre"
+              class="form-control"
+              value="{{ miembro.nombre }}"
+              required
+            />
+          </div>
+
+          <!-- EMAIL -->
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold"> Correo Electrónico </label>
+
+            <input
+              type="email"
+              name="email"
+              class="form-control"
+              value="{{ miembro.email }}"
+              required
+            />
+          </div>
+          <!-- EQUIPO -->
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold"> Equipo </label>
+
+            <select name="equipo_id" class="form-select">
+              {% for equipo in equipos %}
+
+              <option
+                value="{{ equipo.id }}"
+                {%
+                if miembro.equipo_id == equipo.id%}
+                selected
+                {%
+                endif
+                %}
+              >
+                {{ equipo.nombre }}
+              </option>
+
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- BOTONES -->
+
+          <div class="d-flex justify-content-between">
+            <a
+              href="{{ url_for('bp_miembro.index') }}"
+              class="btn btn-secondary"
+            >
+              <i class="bi bi-arrow-left"></i>
+              Volver
+            </a>
+
+            <button class="btn btn-warning">
+              <i class="bi bi-save-fill"></i>
+              Actualizar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
